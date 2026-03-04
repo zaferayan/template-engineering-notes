@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.svg" alt="Engineering Work Log Template" width="900"/>
+</p>
+
 # Engineering Work Log Template
 
 Bu repo geliştiricilerin günlük çalışma notlarını, çözülen problemleri,

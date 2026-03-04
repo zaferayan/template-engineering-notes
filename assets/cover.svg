@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#38bdf8"/>
+      <stop offset="100%" style="stop-color:#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="300" fill="url(#bg)" rx="12"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.06" stroke="#94a3b8" stroke-width="0.5">
+    <line x1="0" y1="50" x2="900" y2="50"/>
+    <line x1="0" y1="100" x2="900" y2="100"/>
+    <line x1="0" y1="150" x2="900" y2="150"/>
+    <line x1="0" y1="200" x2="900" y2="200"/>
+    <line x1="0" y1="250" x2="900" y2="250"/>
+    <line x1="150" y1="0" x2="150" y2="300"/>
+    <line x1="300" y1="0" x2="300" y2="300"/>
+    <line x1="450" y1="0" x2="450" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="750" y1="0" x2="750" y2="300"/>
+  </g>
+
+  <!-- Decorative code lines (left side) -->
+  <g opacity="0.15">
+    <rect x="40" y="60" width="120" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="55" y="78" width="85" height="8" rx="4" fill="#818cf8"/>
+    <rect x="55" y="96" width="100" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="40" y="114" width="70" height="8" rx="4" fill="#818cf8"/>
+
+    <rect x="40" y="185" width="90" height="8" rx="4" fill="#818cf8"/>
+    <rect x="55" y="203" width="110" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="55" y="221" width="75" height="8" rx="4" fill="#818cf8"/>
+    <rect x="40" y="239" width="60" height="8" rx="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- Decorative code lines (right side) -->
+  <g opacity="0.15">
+    <rect x="740" y="55" width="100" height="8" rx="4" fill="#818cf8"/>
+    <rect x="755" y="73" width="80" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="755" y="91" width="95" height="8" rx="4" fill="#818cf8"/>
+    <rect x="740" y="109" width="65" height="8" rx="4" fill="#38bdf8"/>
+
+    <rect x="740" y="190" width="110" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="755" y="208" width="70" height="8" rx="4" fill="#818cf8"/>
+    <rect x="755" y="226" width="90" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="740" y="244" width="55" height="8" rx="4" fill="#818cf8"/>
+  </g>
+
+  <!-- Notebook icon -->
+  <g transform="translate(370, 70)">
+    <rect x="0" y="0" width="50" height="60" rx="6" fill="none" stroke="url(#accent)" stroke-width="2.5"/>
+    <line x1="12" y1="16" x2="38" y2="16" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="12" y1="26" x2="34" y2="26" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="12" y1="36" x2="30" y2="36" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="12" y1="46" x2="26" y2="46" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Pencil -->
+    <g transform="translate(42, -8) rotate(25)">
+      <rect x="0" y="0" width="6" height="30" rx="1" fill="url(#accent)"/>
+      <polygon points="0,30 3,38 6,30" fill="#38bdf8"/>
+    </g>
+  </g>
+
+  <!-- Terminal bracket -->
+  <g transform="translate(470, 80)">
+    <text font-family="monospace" font-size="42" fill="url(#accent)" opacity="0.6">&gt;_</text>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="185" text-anchor="middle" font-family="'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" fill="#f8fafc" letter-spacing="-0.5">
+    Engineering Work Log
+  </text>
+
+  <!-- Subtitle -->
+  <text x="450" y="218" text-anchor="middle" font-family="'SF Mono', 'Fira Code', 'JetBrains Mono', monospace" font-size="14" fill="#94a3b8" letter-spacing="3">
+    TEMPLATE
+  </text>
+
+  <!-- Accent line -->
+  <rect x="350" y="235" width="200" height="2" rx="1" fill="url(#accent)" opacity="0.6"/>
+
+  <!-- Tags -->
+  <g transform="translate(450, 265)" text-anchor="middle">
+    <text font-family="'SF Mono', 'Fira Code', monospace" font-size="11" fill="#64748b" letter-spacing="1">
+      daily / problems / architecture / decisions / snippets
+    </text>
+  </g>
+</svg>
