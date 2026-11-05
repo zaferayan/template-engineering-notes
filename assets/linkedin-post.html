@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>LinkedIn Post — Engineering Work Log Template</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1200px;
+    height: 627px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .card {
+    width: 1200px;
+    height: 627px;
+    background: #080e1a;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Noise texture overlay ── */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* ── Radial light source ── */
+  .card::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: -80px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(56,189,248,0.09) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+  }
+
+  /* ── Diagonal accent band ── */
+  .band {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 520px;
+    height: 627px;
+    background: linear-gradient(135deg, transparent 0%, rgba(129,140,248,0.04) 50%, rgba(56,189,248,0.06) 100%);
+    clip-path: polygon(120px 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+  }
+
+  /* ── Left column ── */
+  .left {
+    position: relative;
+    z-index: 5;
+    width: 580px;
+    padding: 52px 48px 44px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 4px;
+    padding: 5px 12px;
+    width: fit-content;
+    margin-bottom: 28px;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; } 50% { opacity:0.4; }
+  }
+  .badge span {
+    font-size: 11px;
+    font-weight: 500;
+    color: #38bdf8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* hook */
+  .hook {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* title */
+  .title {
+    font-family: 'Syne', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.08;
+    color: #f1f5f9;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+  }
+  .title em {
+    font-style: normal;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* divider */
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    margin: 22px 0;
+    border-radius: 1px;
+  }
+
+  /* tagline */
+  .tagline {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.65;
+    max-width: 400px;
+    margin-bottom: 30px;
+    font-weight: 400;
+  }
+
+  /* benefits */
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 36px;
+  }
+  .benefit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .benefit-icon {
+    width: 18px; height: 18px;
+    border-radius: 3px;
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* github link */
+  .gh-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #475569;
+    letter-spacing: 1px;
+  }
+  .gh-link svg { opacity: 0.5; }
+
+  /* ── Right column ── */
+  .right {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    padding: 52px 52px 44px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* terminal window */
+  .terminal {
+    background: rgba(15,23,42,0.7);
+    border: 1px solid rgba(148,163,184,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(56,189,248,0.04),
+      0 24px 64px rgba(0,0,0,0.6),
+      0 0 80px rgba(56,189,248,0.04);
+    backdrop-filter: blur(4px);
+  }
+
+  .terminal-bar {
+    background: rgba(30,41,59,0.8);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(148,163,184,0.06);
+  }
+  .dots {
+    display: flex; gap: 6px;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .dot-r { background: #ef4444; opacity: 0.6; }
+  .dot-y { background: #eab308; opacity: 0.6; }
+  .dot-g { background: #22c55e; opacity: 0.6; }
+  .terminal-title {
+    font-size: 11px;
+    color: #475569;
+    margin-left: 4px;
+    letter-spacing: 1px;
+  }
+
+  .terminal-body {
+    padding: 20px 24px 24px;
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .t-prompt { color: #38bdf8; }
+  .t-cmd { color: #e2e8f0; }
+  .t-comment { color: #334155; }
+  .t-dir { color: #818cf8; font-weight: 500; }
+  .t-file { color: #94a3b8; }
+  .t-out { color: #64748b; }
+  .t-accent { color: #34d399; }
+  .t-line { display: block; }
+  .t-indent { padding-left: 20px; }
+
+  /* folder tree */
+  .tree {
+    margin-top: 6px;
+  }
+  .tree-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+  }
+  .tree-icon {
+    font-size: 11px;
+    opacity: 0.5;
+    min-width: 14px;
+  }
+
+  /* separator in terminal */
+  .t-sep {
+    border: none;
+    border-top: 1px solid rgba(148,163,184,0.05);
+    margin: 12px 0 10px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="grid"></div>
+  <div class="band"></div>
+
+  <!-- ── LEFT ── -->
+  <div class="left">
+    <div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>GitHub Template</span>
+      </div>
+
+      <div class="hook">Developer Knowledge System</div>
+
+      <h1 class="title">
+        Engineering<br>
+        <em>Work Log</em><br>
+        Template
+      </h1>
+
+      <div class="divider"></div>
+
+      <p class="tagline">
+        Teknik bilginizi kaybetmeyin.<br>
+        Her bug, karar ve mimari öğrenimi<br>
+        yapılandırılmış şekilde kayıt altına alın.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M1 5.5L3.5 8L9 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          Bug ve problem dokümantasyonu
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M1 5.5L3.5 8L9 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          Mimari kararlar (ADR)
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M1 5.5L3.5 8L9 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          Blog ve teknik içerik üretimi
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M1 5.5L3.5 8L9 2" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          Tekrar kullanılabilir kod snippet'leri
+        </div>
+      </div>
+    </div>
+
+    <div class="gh-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#94a3b8">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.746 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+      github.com/zaferayan/template-engineering-notes
+    </div>
+  </div>
+
+  <!-- ── RIGHT ── -->
+  <div class="right">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dots">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <span class="terminal-title">~/engineering-notes — zsh</span>
+      </div>
+      <div class="terminal-body">
+        <span class="t-line"><span class="t-prompt">❯</span> <span class="t-cmd">ls -la</span></span>
+        <div class="tree">
+          <div class="tree-row">
+            <span class="t-dir">📁 daily/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  YYYY-MM-DD.md</span>
+          </div>
+          <div class="tree-row">
+            <span class="t-dir">📁 problems/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  bug-reports & fixes</span>
+          </div>
+          <div class="tree-row">
+            <span class="t-dir">📁 architecture/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  system design</span>
+          </div>
+          <div class="tree-row">
+            <span class="t-dir">📁 decisions/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  ADR records</span>
+          </div>
+          <div class="tree-row">
+            <span class="t-dir">📁 snippets/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  reusable code</span>
+          </div>
+          <div class="tree-row">
+            <span class="t-dir">📁 ideas/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  blog & content</span>
+          </div>
+          <div class="tree-row">
+            <span class="t-dir">📁 drafts/</span>
+            <span class="t-file" style="font-size:10.5px; color:#334155;">  in-progress articles</span>
+          </div>
+        </div>
+
+        <hr class="t-sep">
+
+        <span class="t-line"><span class="t-prompt">❯</span> <span class="t-cmd">cat daily/2026-03-04.md</span></span>
+        <span class="t-line t-indent" style="color:#475569; font-size:11.5px;"># 2026-03-04</span>
+        <span class="t-line t-indent" style="color:#334155; font-size:11px;">## Çözülen Problem</span>
+        <span class="t-line t-indent" style="color:#38bdf8; font-size:11px;">- Memory leak fixed in useEffect cleanup</span>
+        <span class="t-line t-indent" style="color:#334155; font-size:11px;">## Mimari Karar</span>
+        <span class="t-line t-indent" style="color:#818cf8; font-size:11px;">- Zustand → Jotai migration ADR yazıldı</span>
+
+        <hr class="t-sep">
+
+        <span class="t-line">
+          <span class="t-accent">✓</span>
+          <span style="color:#334155; font-size:11.5px; margin-left:6px;">Bilgin kaybolmadan önce yaz.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
